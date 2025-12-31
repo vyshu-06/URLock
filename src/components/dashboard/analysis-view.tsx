@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useTransition, useEffect } from 'react';
-import { useFormState } from 'react-dom';
+import { useState, useTransition, useEffect, useActionState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { submitForAnalysis } from '@/app/actions';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -30,7 +29,7 @@ type AnalysisType = 'url' | 'email' | 'message';
 export function AnalysisView() {
   const [activeTab, setActiveTab] = useState<AnalysisType>('url');
   const [isPending, startTransition] = useTransition();
-  const [formState, formAction] = useFormState(submitForAnalysis.bind(null, activeTab), initialState);
+  const [formState, formAction] = useActionState(submitForAnalysis.bind(null, activeTab), initialState);
   
   const [latestResult, setLatestResult] = useState<AnalysisResult | null>(null);
   const [recentScans, setRecentScans] = useState<AnalysisResult[]>([]);
