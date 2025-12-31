@@ -41,18 +41,18 @@ export async function submitForAnalysis(
         return createErrorResponse(validatedFields.error.flatten().fieldErrors.content?.[0] || 'Invalid input.');
       }
       content = validatedFields.data.content;
-      // Mock successful result
+      const aiResult: AnalyzeUrlOutput = await analyzeUrl({ url: content });
       result = {
         id: crypto.randomUUID(),
         type: 'URL',
         content: content,
         timestamp: new Date().toISOString(),
-        isMalicious: false,
-        threatLevel: 'none',
+        isMalicious: aiResult.isMalicious,
+        threatLevel: aiResult.isMalicious ? 'high' : 'none', // Simple mapping
         details: {
-          reason: 'No malicious content, spam, or phishing attempts were detected.',
-          threatType: 'none',
-          confidenceLevel: 0.99,
+          reason: aiResult.reason,
+          threatType: aiResult.threatType,
+          confidenceLevel: aiResult.confidenceLevel,
         },
       };
     } else if (type === 'email') {
@@ -61,16 +61,16 @@ export async function submitForAnalysis(
         return createErrorResponse(validatedFields.error.flatten().fieldErrors.content?.[0] || 'Invalid input.');
       }
       content = validatedFields.data.content;
-       // Mock successful result
+      const aiResult: ScanEmailOutput = await scanEmailForPhishingAttempts({ emailContent: content });
       result = {
         id: crypto.randomUUID(),
         type: 'Email',
         content: content.substring(0, 100) + '...',
         timestamp: new Date().toISOString(),
-        isMalicious: false,
-        threatLevel: 'none',
+        isMalicious: aiResult.isPhishing,
+        threatLevel: normalizeThreatLevel(aiResult.threatLevel),
         details: {
-          reason: 'This email appears to be safe. No phishing attempts detected.',
+          reason: aiResult.reason,
         },
       };
     } else if (type === 'message') {
@@ -79,16 +79,16 @@ export async function submitForAnalysis(
         return createErrorResponse(validatedFields.error.flatten().fieldErrors.content?.[0] || 'Invalid input.');
       }
       content = validatedFields.data.content;
-       // Mock successful result
+       const aiResult: AnalyzeCallMessageOutput = await analyzeCallMessage({ content: content });
       result = {
         id: crypto.randomUUID(),
         type: 'Message',
         content: content.substring(0, 100) + '...',
         timestamp: new Date().toISOString(),
-        isMalicious: false,
-        threatLevel: 'none',
+        isMalicious: aiResult.isSuspicious,
+        threatLevel: normalizeThreatLevel(aiResult.threatLevel),
         details: {
-          reason: 'No suspicious content found in the message.',
+          reason: aiResult.reason,
         },
       };
     } else {
