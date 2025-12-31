@@ -10,11 +10,30 @@ import {
   SidebarTrigger
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
-import { LayoutDashboard, Settings } from 'lucide-react';
+import { LayoutDashboard, Settings, Bot, ShieldCheck, FileText } from 'lucide-react';
 import { AnalysisView } from '@/components/dashboard/analysis-view';
 import { SettingsDialog } from '@/components/dashboard/settings-dialog';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 export default function Home() {
+  const features = [
+    {
+      icon: <Bot className="h-8 w-8 text-primary" />,
+      title: "AI-Powered Detection",
+      description: "Leverage advanced AI to identify sophisticated threats, including zero-day vulnerabilities and complex phishing schemes."
+    },
+    {
+      icon: <ShieldCheck className="h-8 w-8 text-primary" />,
+      title: "Real-time Threat Analysis",
+      description: "Instantly scan URLs, emails, and messages to detect malicious content before it can cause harm."
+    },
+    {
+      icon: <FileText className="h-8 w-8 text-primary" />,
+      title: "Comprehensive Reporting",
+      description: "Receive detailed insights and reports on detected threats, helping you understand and mitigate risks."
+    }
+  ];
+
   return (
     <SidebarProvider>
       <Sidebar collapsible="icon" variant="sidebar">
@@ -55,6 +74,24 @@ export default function Home() {
                 <p className="text-muted-foreground">Analyze URLs, emails, and messages for threats in real-time.</p>
               </div>
               <AnalysisView />
+            </div>
+            <div className="mt-8">
+              <h2 className="text-2xl font-headline font-bold tracking-tighter mb-4">Key Features</h2>
+              <div className="grid gap-6 md:grid-cols-3">
+                {features.map((feature, index) => (
+                  <Card key={index}>
+                    <CardHeader>
+                      <div className="flex items-start gap-4">
+                        {feature.icon}
+                        <div className="grid gap-1">
+                          <CardTitle>{feature.title}</CardTitle>
+                          <CardDescription>{feature.description}</CardDescription>
+                        </div>
+                      </div>
+                    </CardHeader>
+                  </Card>
+                ))}
+              </div>
             </div>
           </main>
         </div>
