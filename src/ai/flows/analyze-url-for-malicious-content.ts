@@ -12,7 +12,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AnalyzeUrlInputSchema = z.object({
-  url: z.string().url().describe('The URL to analyze.'),
+  url: z.string().describe('The URL to analyze.'),
 });
 export type AnalyzeUrlInput = z.infer<typeof AnalyzeUrlInputSchema>;
 
