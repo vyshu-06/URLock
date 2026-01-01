@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -10,12 +11,15 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Separator } from "@/componentsuid/separator";
+import { Separator } from "@/components/ui/separator";
 
 export function SettingsDialog({ children }: { children: React.ReactNode }) {
+  const [showUrlNotifications, setShowUrlNotifications] = useState(true);
+  const [showEmailNotifications, setShowEmailNotifications] = useState(true);
+  const [showMessageNotifications, setShowMessageNotifications] = useState(false);
+
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -23,34 +27,51 @@ export function SettingsDialog({ children }: { children: React.ReactNode }) {
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle className="font-headline">User-Defined Rules</DialogTitle>
+          <DialogTitle className="font-headline">Notification Settings</DialogTitle>
           <DialogDescription>
-            Define custom rules for content analysis. This feature is not yet implemented.
+            Control which notifications you want to receive.
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="keywords" className="text-right">
-              Keywords
-            </Label>
-            <Input id="keywords" placeholder="e.g., urgent, password, prize" className="col-span-3" disabled />
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <p className="text-sm text-right">Flags</p>
-            <div className="col-span-3 space-y-2">
-                <div className="flex items-center space-x-2">
-                    <Switch id="flag-tlds" disabled />
-                    <Label htmlFor="flag-tlds">Flag rare TLDs (.zip, .mov)</Label>
+        <div className="grid gap-6 py-4">
+            <p className="text-sm font-medium text-foreground">Show notifications for successful scans</p>
+            <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                    <Label htmlFor="url-notifications" className="flex flex-col gap-1">
+                        <span>URL Scans</span>
+                        <span className="font-normal text-muted-foreground text-xs">Receive alerts for completed URL analyses.</span>
+                    </Label>
+                    <Switch
+                        id="url-notifications"
+                        checked={showUrlNotifications}
+                        onCheckedChange={setShowUrlNotifications}
+                    />
                 </div>
-                 <div className="flex items-center space-x-2">
-                    <Switch id="flag-shorteners" disabled />
-                    <Label htmlFor="flag-shorteners">Flag URL shorteners</Label>
+                <div className="flex items-center justify-between">
+                     <Label htmlFor="email-notifications" className="flex flex-col gap-1">
+                        <span>Email Scans</span>
+                        <span className="font-normal text-muted-foreground text-xs">Receive alerts for completed email analyses.</span>
+                    </Label>
+                    <Switch
+                        id="email-notifications"
+                        checked={showEmailNotifications}
+                        onCheckedChange={setShowEmailNotifications}
+                    />
+                </div>
+                <div className="flex items-center justify-between">
+                     <Label htmlFor="message-notifications" className="flex flex-col gap-1">
+                        <span>Message Scans</span>
+                        <span className="font-normal text-muted-foreground text-xs">Receive alerts for completed message analyses.</span>
+                    </Label>
+                    <Switch
+                        id="message-notifications"
+                        checked={showMessageNotifications}
+                        onCheckedChange={setShowMessageNotifications}
+                    />
                 </div>
             </div>
-          </div>
         </div>
         <DialogFooter>
-          <Button disabled type="submit">Save changes</Button>
+          <Button>Save changes</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
